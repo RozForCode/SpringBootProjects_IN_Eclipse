@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Exercise 6 - CRUD</title>
+<style>
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #121212; /* Dark background */
+    color: #ffffff; /* Light text */
+    line-height: 1.6;
+    padding: 20px;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Time-Based Theming */
+body[data-time="morning"] {
+    background-color: #4a90e2; /* Morning blue */
+    color: #ffffff;
+}
+body[data-time="afternoon"] {
+    background-color: #f7b731; /* Afternoon orange */
+    color: #000000;
+}
+body[data-time="evening"] {
+    background-color: #564d9b; /* Evening purple */
+    color: #ffffff;
+}
+body[data-time="night"] {
+    background-color: #121212; /* Night black */
+    color: #ffffff;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: #1e1e1e; /* Slightly lighter than body */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+thead {
+    background-color: #ff5722; /* Vibrant orange */
+    color: #ffffff;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #333333;
+}
+
+tbody tr:hover {
+    background-color: #333333; /* Hover effect */
+    cursor: pointer;
+}
+
+td a {
+    color: #ff5722; /* Orange for update */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+td a:nth-child(2) {
+    color: #f44336; /* Red for delete */
+}
+
+/* Form Styling */
+form {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ff5722; /* Orange labels */
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="date"],
+form input[type="time"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    background-color: #2e2e2e;
+    color: #ffffff;
+    transition: border-color 0.3s ease;
+}
+
+form input:focus {
+    border-color: #ff5722; /* Highlight on focus */
+    outline: none;
+}
+
+form button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #ff5722; /* Vibrant orange */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #e64a19; /* Darker orange on hover */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    table {
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    form input {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 6px;
+    }
+
+    form {
+        padding: 10px;
+    }
+
+    form input {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+<body>
+
+<table th:if="${appointmentList != null && appointmentList != ''}">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="a : ${appointmentList}">
+            <td th:text="${a.id}"></td>
+            <td th:text="${a.firstName}"></td>
+            <td th:text="${a.email}"></td>
+            <td th:text="${a.appointmentDate}"></td>
+            <td th:text="${a.appointmentTime}"></td>
+            <td>
+                <a th:href="@{/updateAppointment/}+${a.id}" style="color: #ff5722;">Update</a> &nbsp;
+                <a th:href="@{/deleteAppointment/}+${a.id}" style="color: #f44336;">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<form method="post" action="#" th:action="@{/insertAppointment}" th:object="${appointment}">
+    <input type="hidden" name="id" th:field="*{id}" />
+    <label for="Name">Name</label>
+    <input type="text" name="Name" th:field="*{firstName}">
+    <label for="Email">Email</label>
+    <input type="text" name="Email" th:field="*{email}">
+    <label for="appointmentDate">Date</label>
+    <input type="date" name="appointmentDate" th:field="*{appointmentDate}" />
+    <label for="appointmentTime">Time</label>
+    <input name="appointmentTime" id="appointmentTime" type="time" th:field="*{appointmentTime}" />
+    <button type="submit">Action</button>
+</form>
+
+<script>
+// Function to determine the time of day based on the selected time
+function getTimeOfDay(appointmentTime) {
+    const [hours, minutes] = appointmentTime.split(':').map(Number);
+    let timeOfDay = "night"; // Default to night
+
+    if (hours >= 6 && hours < 12) {
+        timeOfDay = "morning";
+    } else if (hours >= 12 && hours < 18) {
+        timeOfDay = "afternoon";
+    } else if (hours >= 18 && hours < 21) {
+        timeOfDay = "evening";
+    }
+
+    return timeOfDay;
+}
+
+// Get the selected time from the form and apply the theme
+document.addEventListener('DOMContentLoaded', function() {
+    const selectedTimeInput = document.getElementById('appointmentTime');
+    const body = document.body;
+
+    // Set initial theme based on current time
+    const currentTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    body.setAttribute("data-time", getTimeOfDay(currentTime));
+
+    // Update theme when the selected time changes
+    selectedTimeInput.addEventListener('change', function() {
+        const selectedTime = selectedTimeInput.value;
+        body.setAttribute("data-time", getTimeOfDay(selectedTime));
+    });
+});
+</script>
+</body>
+</html>

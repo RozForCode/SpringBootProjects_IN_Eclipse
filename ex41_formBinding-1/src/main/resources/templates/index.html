@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Lecture 4-1</title>
+<style>
+    /* General Styles */
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #1e1e2f; /* Dark background */
+        color: #f5f5f5; /* Light text */
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff6f61; /* Vibrant coral */
+        margin-top: 20px;
+    }
+
+    /* Table Styles */
+    table {
+        margin: 20px auto;
+        border-collapse: collapse;
+        width: 80%;
+        background-color: #2a2a40; /* Slightly lighter dark background */
+        border: 1px solid #444;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
+        border-radius: 8px;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #444;
+    }
+
+    th {
+        background-color: #3f3f57; /* Slightly brighter */
+        color: #ffda79; /* Vibrant gold */
+        text-transform: uppercase;
+    }
+
+    td {
+        color: #e0e0e0;
+    }
+
+    tr:nth-child(even) {
+        background-color: #29293e;
+    }
+
+    tr:hover {
+        background-color: #383856;
+    }
+
+    /* Form Styles */
+    form {
+        width: 60%;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #2a2a40;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+        border-radius: 8px;
+        color: #f5f5f5;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+        width: calc(100% - 20px);
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 4px;
+        background-color: #3f3f57;
+        color: #fff;
+        font-size: 1rem;
+    }
+
+    input[type="submit"] {
+        background-color: #ff6f61; /* Vibrant coral */
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        font-size: 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #ff4b47; /* Slightly brighter coral */
+    }
+
+</style>
+</head>
+<body>
+		<h1>List of VideoGames</h1>
+		<table>
+		<tr>
+			<th>ID</th>
+			<th>Title</th>
+			<th>Publisher</th>
+			<th>Platform</th>
+			<th>Price</th>
+		</tr>
+		<tr th:each="s:${videoGameList}">
+			<td th:text="${s.id}"></td>
+			<td th:text="${s.title}"></td>
+			<td th:text="${s.publisher}"></td>
+			<td th:text="${s.platform}"></td>
+			<td th:text="${s.price}"></td>
+		</tr>
+		</table>
+		
+		<form method="post" action="#" th:action="@{/addVideoGame}" th:object="${videoGames}">
+		ID:<input type="number" th:field="*{id}"/><br>
+		Title:<input type="text" th:field="*{title}"/><br>
+		Publisher:<input type="text" th:field="*{publisher}"/><br>
+		Platform: <select th:field="*{platform}">
+		<option th:each="g:*{platforms}" th:value="${g}" th:text="${g}" />
+		</select><br>
+		Price: <input type="number" step="0.01" th:field="*{price}" /><br> 
+		<input type="submit" value="Add VideoGame!" />
+		
+	</form>	
+
+</body>
+</html>

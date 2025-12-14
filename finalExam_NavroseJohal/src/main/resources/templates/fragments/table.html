@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<div th:fragment="table" class="book-column">
+        <div th:each="stu : ${productList}" class="book-entry">
+            <a href="#" th:onclick="'getBook('+ ${stu.id} + ')'" th:text="${stu.name}">Frank</a>
+            <div th:id="'book' + ${stu.id}"></div>
+        </div>
+    </div>
+
+</body>
+</html>

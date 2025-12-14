@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>View Books</title>
+    <script src="../static/js/script.js" th:src="@{/js/script.js}"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c2c2c 0%, #1f1f1f 100%);
+            color: #e0e0e0;
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #1abc9c;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .book-entry {
+            background: #2e2e2e;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px auto;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width:250px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .book-entry a {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #1abc9c;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+        }
+
+        .book-entry a:hover {
+            color: #16a085;
+            transform: scale(1.05);
+        }
+
+        .book-entry div {
+            color: #ccc;
+            font-size: 0.95em;
+            text-align: center;
+        }
+
+        .goto-crud {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .goto-crud form {
+            display: inline;
+        }
+
+        .goto-crud button {
+            background-color: #1abc9c;
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .goto-crud button:hover {
+            background-color: #16a085;
+            transform: translateY(-2px);
+        }
+
+		.top-right {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        align-items: center;
+        z-index: 1000; /* Ensure it's on top of other content */
+        padding: 10px;
+        border-radius: 5px;
+    }
+       
+
+        .top-right span {
+            margin-right: 10px;
+            font-size: 1em;
+            color: #ccc;
+        }
+
+        .top-right form {
+            display: inline;
+        }
+
+        .top-right input[type="submit"] {
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .top-right input[type="submit"]:hover {
+            background-color: #c0392b;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .role-list {
+text-align:center;
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.role-list li {
+    background-color: #1abc9c;
+    color: white;
+    display: inline-block;
+    margin: 5px 5px 0 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.95em;
+    font-weight: 500;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.user-info .email {
+    color: #1abc9c;
+    font-weight: 500;
+}
+        
+    </style>
+</head>
+<body>
+	<header th:insert="${roleList.contains('ROLE_USER')} ? ~{fragments/header.html :: div.User} : ~{fragments/header.html ::
+div.Guest}"></header>
+    <div class="top-right">
+        <div class="user-info">
+    		<ul class="role-list">
+        		<li th:each="role : ${roleList}" th:text="${role}"></li>
+    		</ul> 
+		</div> 
+        <form method="post" th:action="@{/logout}">
+            <input type="submit" value="Logout" />
+        </form>
+    </div>
+
+    <h1>View Books</h1>
+
+    <div th:each="stu : ${bookList}" class="book-entry">
+        <a href="#" th:onclick="'getBook('+ ${stu.id} + ')'" th:text="${stu.title}">Book Title</a>
+        <div th:id="'book' + ${stu.id}"></div>
+    </div>
+
+    <div class="goto-crud">
+        <form th:action="@{/secure}" method="get">
+            <button type="submit">Go to Inventory Control</button>
+        </form>
+    </div>
+    <footer th:replace="fragments/footer.html :: footer"></footer>
+    
+    <!-- also check for condition and based on it being true or false we can 
+    define which specific class tag to show on our fragment 
+    <div th:replace="${admin} ? ~{fragments/menu.html :: div.menu-admin} : ~{fragments/menu.html ::
+div.menu}"></div>
+${admin} ? -- admin is passed with model controller and gives true or false
+~{fragments/menu.html :: div.menu-admin} -- if true replace the div with div of menu.html with class name menu-admin
+~{fragments/menu.html ::div.menu} -- if false replace the div with div of menu.html with class name menu
+
+    -->
+</body>
+</html>

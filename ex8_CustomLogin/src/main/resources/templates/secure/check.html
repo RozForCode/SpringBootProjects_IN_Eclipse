@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Check pagee</title>
+<style>
+  p {
+    font-size: 18px;
+    color: #4A4A4A; /* Dark gray */
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-align: center;
+    background-color: #f8f9fa; /* Light gray background */
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  a {
+    color: #ff5722; /* Vibrant orange */
+    text-decoration: none;
+    font-weight: bold;
+    display: block; /* Makes it easier to center */
+    text-align: center;
+    padding: 5px;
+    transition: color 0.3s ease-in-out;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    color: #d84315; /* Darker shade of orange */
+  }
+</style>
+
+
+</head>
+<body>
+<p>This is the check page</p>
+<a href="/secure" th:href="@{/secure}">here</a>.</p>
+</body>
+</html>

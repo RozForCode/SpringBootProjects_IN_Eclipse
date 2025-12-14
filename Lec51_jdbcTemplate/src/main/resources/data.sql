@@ -1,0 +1,1 @@
+INSERT INTO student(name) VALUES('Sally'),('Frank'),('Bob');

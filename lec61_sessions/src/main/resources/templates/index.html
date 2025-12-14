@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<form method="post" th:action="@{/insertSession}" th:object="${sessionStudent}">
+<input type="hidden" name="id" th:field="*{id}"/>
+Name: <input type="text" name="name" th:field="*{name}" /><br>
+<input type="submit" value="Go!" />
+
+<br>
+
+<table th:if="${session.studentList != null AND session.studentList != ''}">
+<tr th:each="s : ${session.studentList}">
+<td th:text="${s.name}">Frank</td>
+</tr>
+</table>
+
+</form>
+	
+</body>
+</html>

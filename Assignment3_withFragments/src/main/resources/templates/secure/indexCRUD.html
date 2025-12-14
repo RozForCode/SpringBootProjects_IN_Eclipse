@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Assignment 3 by NS Johal - User only Page</title>
+<script src="../static/js/script.js" th:src="@{/js/script.js}"></script>
+<style>
+    /* General page styling */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #2c2c2c 0%, #1f1f1f 100%);
+        margin: 0;
+        padding: 20px;
+        color: #e0e0e0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    h1 {
+    text-align: center;
+    color: #1abc9c;
+    font-family: 'Segoe UI', sans-serif;
+    margin-top: 30px;
+    font-size: 2em;
+}
+
+.user-info {
+    background-color: #2c2c2c;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    font-size: 1.05em;
+}
+
+.user-info .email {
+    color: #1abc9c;
+    font-weight: 500;
+}
+
+.role-list {
+text-align:center;
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.role-list li {
+    background-color: #1abc9c;
+    color: white;
+    display: inline-block;
+    margin: 5px 5px 0 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.95em;
+    font-weight: 500;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+
+    h2 {
+        color: #b0b0b0;
+        font-size: 1.8em;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        text-align: center;
+        border-bottom: 2px solid #1abc9c;
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    /* Email and roles styling */
+    .email-roles {
+        background: #333;
+        padding: 15px 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        margin-bottom: 20px;
+        text-align: center;
+        max-width: 500px;
+        width: 100%;
+        animation: slideIn 0.8s ease-out;
+    }
+
+    .email-roles ul {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0 0;
+    }
+
+    .email-roles li {
+        background: #1abc9c;
+        color: #fff;
+        padding: 5px 15px;
+        margin: 5px 0;
+        border-radius: 20px;
+        display: inline-block;
+        font-size: 0.9em;
+    }
+
+    /* Book list styling */
+    .book-list {
+        width: 100%;
+        max-width: 800px;
+        margin: 20px 0;
+    }
+
+    .book-item {
+        background: #444;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: slideIn 0.8s ease-out;
+    }
+
+    .book-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .book-item a {
+        color: #1abc9c;
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 1.1em;
+        transition: color 0.3s ease;
+    }
+
+    .book-item a:hover {
+        color: #16a085;
+    }
+
+    .book-item div.book-details {
+        flex: 1;
+    }
+
+    .book-item div.book-details div {
+        margin-top: 10px;
+        font-size: 0.9em;
+        color: #b0b0b0;
+    }
+
+    .book-item div.button-group {
+        display: flex;
+        gap: 10px;
+    }
+
+    /* Buttons styling */
+    button {
+        background: #1abc9c;
+        color: #fff;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9em;
+        transition: background 0.3s ease, transform 0.2s ease;
+        width: 80px; /* Fixed width for alignment */
+        text-align: center;
+    }
+
+    button:hover {
+        background: #16a085;
+        transform: scale(1.05);
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    button[onclick*="deleteBook"] {
+        background: #c0392b;
+    }
+
+    button[onclick*="deleteBook"]:hover {
+        background: #992d22;
+    }
+
+    /* Form styling */
+    #bookForm {
+        background: #333;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        max-width: 500px;
+        width: 100%;
+        margin: 20px 0;
+        animation: slideIn 0.8s ease-out;
+    }
+
+    #bookForm label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: bold;
+        color: #e0e0e0;
+    }
+
+    #bookForm input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #555;
+        border-radius: 5px;
+        font-size: 1em;
+        background: #444;
+        color: #e0e0e0;
+        transition: border-color 0.3s ease;
+    }
+
+    #bookForm input:focus {
+        border-color: #1abc9c;
+        outline: none;
+        box-shadow: 0 0 5px rgba(26, 188, 156, 0.5);
+    }
+
+    #bookForm button {
+        width: 100%;
+        padding: 12px;
+        font-size: 1.1em;
+        background: #1abc9c;
+    }
+
+    #bookForm button:hover {
+        background: #16a085;
+    }
+    .book-entry {
+    background: #2e2e2e;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px auto;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 600px;
+    animation: slideIn 0.6s ease-out;
+}
+
+/* Book Title Styling */
+.book-entry a {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: #1abc9c;
+    text-decoration: none;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.book-entry a:hover {
+    color: #16a085;
+    transform: scale(1.05);
+}
+
+/* Button Group */
+.book-entry .button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Reuse existing button styling, but tweak spacing if needed */
+.book-entry button {
+    background: #1abc9c;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.book-entry button:hover {
+    background: #16a085;
+    transform: translateY(-2px);
+}
+
+.book-entry button[onclick*="deleteBook"] {
+    background: #e74c3c;
+}
+
+.book-entry button[onclick*="deleteBook"]:hover {
+    background: #c0392b;
+}
+
+/* Hidden book detail container */
+.book-entry div[id^="book"] {
+    margin-top: 15px;
+    color: #ccc;
+    font-size: 0.95em;
+    width: 300px;
+    text-align: center;
+}
+
+    /* Animations */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .content-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.book-column {
+    flex: 1;
+    min-width: 320px;
+    max-width: 600px;
+}
+
+.form-column {
+position: sticky;
+align-self: flex-start;
+top: 100px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+}
+.back-home {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.back-button {
+    display: inline-block;
+    background-color: #1abc9c;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.back-button:hover {
+    background-color: #16a085;
+    transform: translateY(-2px);
+}
+
+</style>
+</head>
+<body>
+	<header th:insert="fragments/header.html :: header"></header>
+ 
+	<h1>Inventory Control for Authorized Users</h1>
+<div class="user-info">
+    <p><strong>User email:</strong> <span class="email">[[${email}]]</span></p>
+    <ul class="role-list">
+        <li th:each="role : ${roleList}" th:text="${role}"></li>
+    </ul> 
+</div>
+<!--
+	<div th:each="stu : ${bookList}" class="book-entry">
+		<a href="#" th:onclick="'getBook('+ ${stu.id} + ')'" th:text="${stu.title}">Frank</a>
+		<div class="button-group">
+		
+		<button type="button" th:onclick="'deleteBook(' + ${stu.id} + ')'">Delete</button>
+        <button type="button" th:onclick="'updateBook(' + ${stu.id} + ')'">Update</button>
+		</div>
+		<div th:id="'book' + ${stu.id}"></div>
+	</div>
+	<!--  crud using apis -->
+	<!--
+	<h2>Add / Update Book</h2>
+  	<form id="bookForm">
+   	 <input type="hidden" id="id" name="id" /> <!-- hidden for update --><!--
+    Title: <input type="text" id="title" name="title" required><br>
+    Author: <input type="text" id="author" name="author" required><br>
+    Year: <input type="number" id="publicationYear" name="publicationYear" required><br>
+    <button type="button" onclick="submitForm()">Submit</button>
+  </form>
+	-->
+	<div class="content-container">
+    <div class="book-column">
+        <div th:each="stu : ${bookList}" class="book-entry">
+            <a href="#" th:onclick="'getBook('+ ${stu.id} + ')'" th:text="${stu.title}">Frank</a>
+            <div class="button-group">
+                <button type="button" th:onclick="'deleteBook(' + ${stu.id} + ')'">Delete</button>
+                <button type="button" th:onclick="'updateBook(' + ${stu.id} + ')'">Update</button>
+            </div>
+            <div th:id="'book' + ${stu.id}"></div>
+        </div>
+    </div>
+
+    <div class="form-column">
+        <h2>Add / Update Book</h2>
+        <form id="bookForm">
+            <input type="hidden" id="id" name="id" />
+            Title: <input type="text" id="title" name="title" required><br>
+            Author: <input type="text" id="author" name="author" required><br>
+            Year: <input type="number" id="publicationYear" name="publicationYear" required><br>
+            <button type="button" onclick="submitForm()">Submit</button>
+        </form>
+        <div class="back-home">
+    		<a href="/" class="back-button">Go Back Home</a>
+		</div>
+    </div>
+</div>
+	
+	<footer th:replace="fragments/footer.html :: footer"></footer>
+</body>
+</html>

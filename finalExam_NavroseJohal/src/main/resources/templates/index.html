@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+  body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+  }
+
+  .content-container {
+    display: flex;
+    gap: 30px;
+  }
+
+  .book-column {
+    flex: 1;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  a {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px 15px;
+    text-decoration: none;
+    background-color: #007bff;
+    color:black;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+
+  a:hover {
+    background-color: #0056b3;
+  }
+</style>
+<script src="../static/js/script.js" th:src="@{/js/script.js}"></script>
+</head>
+<body>
+	<header th:insert="fragments/header.html :: header"></header>
+	<div class="content-container">
+    <div class="book-column" th:insert="fragments/table.html :: table"></div>
+    </div>
+    <a th:href="@{/crud}">Make changes to the products</a>
+    <footer th:replace="fragments/footer.html :: footer"></footer>
+    
+</body>
+</html>

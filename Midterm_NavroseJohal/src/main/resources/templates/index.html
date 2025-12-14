@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Midterm by Navrose Johal</title>
+<style>
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #121212; /* Dark background */
+    color: #ffffff; /* Light text */
+    line-height: 1.6;
+    padding: 20px;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Time-Based Theming */
+body[data-time="morning"] {
+    background-color: #4a90e2; /* Morning blue */
+    color: #ffffff;
+}
+body[data-time="afternoon"] {
+    background-color: #f7b731; /* Afternoon orange */
+    color: #000000;
+}
+body[data-time="evening"] {
+    background-color: #564d9b; /* Evening purple */
+    color: #ffffff;
+}
+body[data-time="night"] {
+    background-color: #121212; /* Night black */
+    color: #ffffff;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: #1e1e1e; /* Slightly lighter than body */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+thead {
+    background-color: #ff5722; /* Vibrant orange */
+    color: #ffffff;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #333333;
+}
+
+tbody tr:hover {
+    background-color: #333333; /* Hover effect */
+    cursor: pointer;
+}
+
+td a {
+    color: #ff5722; /* Orange for update */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+td a:nth-child(2) {
+    color: #f44336; /* Red for delete */
+}
+
+/* Form Styling */
+form {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ff5722; /* Orange labels */
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="date"],
+form input[type="time"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    background-color: #2e2e2e;
+    color: #ffffff;
+    transition: border-color 0.3s ease;
+}
+
+form input:focus {
+    border-color: #ff5722; /* Highlight on focus */
+    outline: none;
+}
+
+form button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #ff5722; /* Vibrant orange */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #e64a19; /* Darker orange on hover */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    table {
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    form input {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 6px;
+    }
+
+    form {
+        padding: 10px;
+    }
+
+    form input {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+<body>
+
+<table th:if="${ShoppingCartList != null && ShoppingCartList!=''}">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>URL</th>
+            <th>Store</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="cart : ${ShoppingCartList}">
+            <td th:text="${cart.id}"></td>
+            <td th:text="${cart.name}"></td>
+            <td th:text="${cart.description}"></td>
+            <td th:text="${cart.price}"></td>
+            <td><a th:href="${cart.url}" target="_blank" th:text="${cart.url}"></a></td>
+            <td th:text="${cart.store}"></td>
+            <td th:text="${cart.addDate}"></td>
+            <td>
+                <a th:href="@{'/updateShoppingCart/' + ${cart.id}}" style="color: #ff5722;">Update</a> &nbsp;
+                <a th:href="@{'/deleteShoppingCart/' + ${cart.id}}" style="color: #f44336;">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+
+<form method="post" th:action="@{/insertShoppingCart}" th:object="${ShoppingCart}">
+    <input type="hidden" th:field="*{id}" /> <!-- Hidden ID for updates -->
+    
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" required />
+
+    <label>Description:</label>
+    <textarea th:field="*{description}" required></textarea>
+
+    <label>Price:</label>
+    <input type="number" th:field="*{price}" step="0.01" required />
+
+    <label>URL:</label>
+    <input type="url" th:field="*{url}" required />
+
+    <label>Store:</label>
+    <input type="text" th:field="*{store}" />
+
+    <label>Date:</label>
+    <input type="date" th:field="*{addDate}" />
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

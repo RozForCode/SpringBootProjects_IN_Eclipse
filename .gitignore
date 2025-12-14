@@ -1,0 +1,61 @@
+############################
+# Eclipse (workspace-wide)
+############################
+.metadata/
+**/.classpath
+**/.project
+**/.settings/
+**/bin/
+
+############################
+# Build output (Spring Boot)
+############################
+**/target/
+**/build/
+**/out/
+
+############################
+# Maven / Gradle
+############################
+**/.gradle/
+**/.mvn/wrapper/maven-wrapper.jar
+
+############################
+# Logs
+############################
+**/*.log
+
+############################
+# OS / Editor junk
+############################
+.DS_Store
+Thumbs.db
+desktop.ini
+**/.vscode/
+
+############################
+# Environment / secrets
+############################
+**/.env
+**/.env.*
+**/application-local.yml
+**/application-dev.yml
+**/application-test.yml
+**/application-prod.yml
+
+############################
+# Local databases
+############################
+**/*.db
+**/*.sqlite
+**/*.h2.db
+**/*.mv.db
+**/*.trace.db
+
+############################
+# Temp / backup files
+############################
+**/*.swp
+**/*.tmp
+**/*.bak
+**/*~

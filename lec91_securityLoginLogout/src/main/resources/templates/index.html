@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+<meta charset="UTF-8">
+<title>Lecture91 - Security Basics Implementation</title>
+</head>
+<body>
+	<h1>Secured Content</h1>
+	<div sec:authorize="isAuthenticated()">
+		User's Name: <span sec:authentication="name"></span><br>
+		Roles: <span sec:authentication="principal.authorities"></span><br><br>
+		<div>
+			<form method="get" action="#" th:action="@{/logout}">
+				<input type="submit" value="Logout" />
+			</form>
+		</div>
+	</div>
+	
+</body>
+</html>
